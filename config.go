@@ -7,7 +7,7 @@ import (
 
 const (
 	appName    = "OLicense"
-	appVersion = "1.0.0"
+	appVersion = "1.0"
 	appAuthor  = "khaled.s.haddad"
 	appWebsite = "owlsec.org"
 	appTagline = "License & SPDX Scanner"
