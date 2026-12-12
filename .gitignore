@@ -1,0 +1,17 @@
+# Go build output
+/OLicense
+*.exe
+*.test
+*.out
+
+# Go workspace / module cache artifacts
+/vendor/
+
+# OLicense runtime config / history (written under ~/.config or ~/OLicense)
+/.olicense/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

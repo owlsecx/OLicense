@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OLicense
+GenericName=License & SPDX Scanner
+Comment=License & SPDX scanner — identify license text, validate SPDX ids/expressions, scan source trees, compatibility matrix, obligations & NOTICES, with TXT/JSON/MD/CSV/SARIF reports
+Exec=OLicense
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=ORecon;
+Keywords=OLicense;owlsec;spdx;license;compliance;sbom;copyright;notices;scanner;
+StartupNotify=true

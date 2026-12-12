@@ -1,62 +1,176 @@
-# 🦉 OLicense
+<h1 align="center">🦉 OLicense</h1>
+
+<p align="center"><b>License & SPDX Scanner</b><br/>
+identify · validate · scan tree · expressions · compatibility · manifests · copyright · obligations · NOTICES</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-Security-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ORecon-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OLicense** — part of the OwlSec Toolkit.
+<p align="center">
+  <a href="https://github.com/owlsecx/OLicense/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — Scan only source trees you own or are permitted to assess. OLicense runs fully offline. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-OLicense audits the open-source licenses in a project. It identifies license texts by phrase fingerprint, scans a source tree for SPDX-License-Identifier tags, LICENSE files and package-manifest license fields, and checks whether those inbound licenses are compatible with your project's outbound license. It ships with all 740 SPDX license identifiers built in.
+> 🔓 **OLicense is fully open source.** The complete source code is published in this
+> repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+
+OLicense is an offline license and SPDX toolkit. It identifies a license from
+its text by phrase fingerprint (with a confidence score), validates SPDX ids and
+expressions (`AND` / `OR` / `WITH` / `+`, deprecation and OSI/FSF status), scans
+a source tree for `SPDX-License-Identifier` tags, `LICENSE` files and manifest
+license fields (package.json, Cargo.toml, pyproject, composer, pom.xml,
+`*.gemspec`, setup.cfg) and rolls them up into a project license, checks
+inbound→outbound compatibility with a category matrix, lists per-category
+obligations and generates a NOTICES file, extracts copyright lines, and exports
+TXT / JSON / Markdown / CSV / SARIF. It ships with 740 SPDX license identifiers.
+
+---
+
+## 💭 Why I built this
+
+License compliance tooling tends to be heavy, networked, or language-specific. I
+wanted a single static binary that reads a tree offline, tells me every license
+it found and where, whether they're compatible with what I'm shipping, and what
+each one obliges me to do — plus a NOTICES file and a SARIF report for CI — with
+no SaaS and no dependencies.
 
 ---
 
 ## ✨ Features
 
-- Identifies a license from its full text with a confidence score
-- Validates SPDX ids and expressions (AND / OR / WITH / +), including deprecation and OSI/FSF status
-- Scans source trees: SPDX tags, LICENSE files and manifests (package.json, Cargo.toml, pyproject, composer, pom.xml, gemspec, setup.cfg)
-- Compatibility matrix and inbound → outbound checks with copyleft findings
-- Extracts copyright lines, lists per-license obligations and generates a NOTICES file
-- Reports in TXT / JSON / Markdown / CSV / SARIF; CLI exits with code 3 on conflicts
+- **Identify** a license from arbitrary text by phrase fingerprint (confidence)
+- **Validate** an SPDX id or expression — `AND` / `OR` / `WITH` / `+`,
+  deprecation, OSI / FSF status
+- **Scan** a source tree: `SPDX-License-Identifier` tags, `LICENSE` files and
+  manifest license fields, with a project-license roll-up
+- **Compatibility** — category matrix, plus inbound→outbound check with copyleft
+  conflict findings (exit 3 on conflict)
+- **Obligations** per category, and a generated **NOTICES** file
+- **Copyright-line** extraction
+- **Reports** — TXT / JSON / Markdown / CSV / SARIF, clipboard, history
+- **740 SPDX** license identifiers, category map and text fingerprints bundled
+- Interactive menu-driven TUI and a full non-interactive CLI
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- Prebuilt binary: no dependencies
+- From source: Go 1.21 or newer (standard library only)
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `OLicense` from the
+[v1.0 release](https://github.com/owlsecx/OLicense/releases/tag/v1.0):
+
+```bash
+chmod +x OLicense
+./OLicense --help
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/OLicense.git
+cd OLicense
+go build -o OLicense .
+./OLicense --help
+```
 
 ---
 
 ## 🚀 Usage
 
 ```bash
-./OLicense                                   # interactive menu
-./OLicense --scan ./myproject --project MIT --notices NOTICES
-./OLicense --identify LICENSE
-./OLicense --validate "Apache-2.0 OR MIT"
-./OLicense --compat GPL-3.0-only MIT
+OLicense                                  # interactive menu
+OLicense --identify LICENSE               # identify a license from its text
+OLicense --validate "(MIT OR Apache-2.0)" # validate an SPDX expression
+OLicense --scan ./src --project MIT       # scan a tree, check against MIT
+OLicense --scan ./src --json              # machine-readable report
+OLicense --scan ./src --notices NOTICES   # write a third-party NOTICES file
+OLicense --compat Apache-2.0 GPL-2.0-only # inbound vs outbound compatibility
+OLicense --matrix | --list GPL | --version
 ```
 
-Run `./OLicense --help` for the full list of options.
+`--help` lists every option.
+
+---
+
+## 🗂️ Project layout
+
+A single Go module (`package main`), standard library only:
+
+```
+LICENSE
+README.md
+go.mod
+.gitignore
+OLicense.desktop
+banner.go
+cli.go
+compat.go
+config.go
+config_history.go
+doc.go
+formatting_stats.go
+help.go
+identify.go
+index_classification.go
+input.go
+interactive_modules.go
+main_menu.go
+notices.go
+reports.go
+scan.go
+settings.go
+spdx_data.go
+spdx_expressions.go
+ui_core.go
+ui_primitives.go
+```
+
+---
+
+## 🔍 Transparency
+
+OLicense is fully open source: the complete code is in this repository, so you can read
+exactly what it does. **No telemetry, no analytics, no licence check-in.** It uses only the Go standard library.
+Verify it yourself — read the source.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/OLicense/issues). Pull requests are welcome.
 
 ---
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+OLicense is part of the **OwlSec Toolkit**: 275+ original security and privacy tools,
+shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -64,23 +178,6 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, the Go toolchain version it was built with, and every bundled
-  component with its exact version and license. Feed it to Grype, Trivy or
-  Dependency-Track to audit our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+Released under the [GNU General Public License v3.0](LICENSE).
