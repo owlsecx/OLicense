@@ -21,7 +21,14 @@ type detectResult struct {
 func detectLicenseText(text string) []detectResult {
 	lt := strings.ToLower(text)
 	var out []detectResult
+	gnu, _ := detectGNU(text)
+	if gnu != "" {
+		out = append(out, detectResult{gnu, 100, 1, 1})
+	}
 	for _, fp := range fingerprints {
+		if gnu != "" && isGNU(fp.ID) {
+			continue
+		}
 		matched := 0
 		for _, p := range fp.Phrases {
 			if strings.Contains(lt, strings.ToLower(p)) {

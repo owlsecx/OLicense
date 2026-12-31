@@ -83,12 +83,9 @@ func runValidate(expr string) (*Report, error) {
 	allValid := true
 	cats := map[licCategory]bool{}
 	prevWith := false
-	for i, id := range ids {
+	for _, id := range ids {
 		isExc := spdxExceptions[id] || (prevWith)
 		prevWith = false
-		if i > 0 {
-			// detect WITH position: ops are interleaved; simpler: treat known exception ids as exceptions
-		}
 		if isExc && spdxExceptions[id] {
 			rows = append(rows, []string{id, color("exception", cCyan), "", "valid LicenseRef exception"})
 			continue
@@ -118,10 +115,17 @@ func runValidate(expr string) (*Report, error) {
 		}
 		rows = append(rows, []string{l.ID + note, status, color(catTitle[cat], catColor(cat)), strings.TrimSpace(flags)})
 	}
-	if allValid {
+	form := checkExpression(expr)
+	switch {
+	case form != nil:
+		r.AddHL("Result", color("not a valid expression: "+form.Error(), cRed))
+		r.AddFinding(Finding{ID: "LIC-SYNTAX", Severity: SevMedium, Title: "Not a valid SPDX expression", Subject: expr, Description: form.Error()})
+		r.exitCode = 1
+	case allValid:
 		r.AddHL("Result", "valid SPDX expression")
-	} else {
+	default:
 		r.AddHL("Result", color("has invalid identifiers", cRed))
+		r.exitCode = 1
 	}
 	r.Add("Identifiers", strconv.Itoa(len(ids)))
 	if len(ops) > 0 {

@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 // ═══════════════════════════════════════════════════════════════
 // COMPATIBILITY
@@ -31,11 +33,14 @@ func compatible(inbound, outbound licCategory) (bool, string) {
 func runCompat(inbound, outbound string) *Report {
 	inCat := classify(inbound)
 	outCat := classify(outbound)
-	ok, why := compatible(inCat, outCat)
+	ok, why := compatibleIDs(inbound, outbound)
 	r := newReport("License Compatibility", inbound+" → "+outbound)
 	r.Add("Inbound", fmt.Sprintf("%s (%s)", inbound, catTitle[inCat]))
 	r.Add("Outbound", fmt.Sprintf("%s (%s)", outbound, catTitle[outCat]))
-	if ok {
+	if inCat == catUnknown {
+		r.AddHL("Compatible", color("UNKNOWN", cOrange))
+		r.exitCode = 1
+	} else if ok {
 		r.AddHL("Compatible", "YES")
 	} else {
 		r.AddHL("Compatible", color("NO", cRed+cBold))
@@ -67,7 +72,7 @@ func compatMatrix() *Report {
 		rows = append(rows, row)
 	}
 	r.SetTable(hdr, rows)
-	r.Note("Rows = the license of a component you pull in; columns = your project's license. ✔ = you can ship it.")
+	r.Note("Rows = the license of a component you pull in; columns = your project's license. ✔ = you can ship it. Some pairs of a group exclude each other (Apache-2.0 and GPL-2.0-only): ask with two license ids.")
 	return r
 }
 

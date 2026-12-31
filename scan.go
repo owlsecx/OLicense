@@ -151,7 +151,11 @@ func extractManifest(rel, base string, data []byte) []manifestLicense {
 	case base == "package.json" || base == "composer.json":
 		add(jsonField(txt, "license"), jsonField(txt, "name"))
 	case base == "cargo.toml" || base == "pyproject.toml":
-		add(tomlField(txt, "license"), tomlField(txt, "name"))
+		lic := tomlField(txt, "license")
+		if m := regexp.MustCompile(`(?m)^\s*license\s*=\s*\{\s*text\s*=\s*"([^"\n]+)"`).FindStringSubmatch(txt); lic == "" && m != nil {
+			lic = m[1]
+		}
+		add(lic, tomlField(txt, "name"))
 	case base == "pom.xml":
 		for _, m := range regexp.MustCompile(`(?s)<license>.*?<name>([^<]+)</name>`).FindAllStringSubmatch(txt, -1) {
 			add(strings.TrimSpace(m[1]), "")
@@ -208,7 +212,7 @@ func scanReport(res *scanResult) *Report {
 			continue
 		}
 		inCat := classify(id)
-		if ok, why := compatible(inCat, outCat); !ok {
+		if ok, why := compatibleIDs(id, CFG.Outbound); !ok {
 			conflicts[id] = true
 			r.AddFinding(Finding{ID: "LIC-CONFLICT", Severity: catSeverity(inCat), Title: id + " conflicts with the project's " + CFG.Outbound + " license",
 				Subject: id, Description: why, CWE: "CWE-1104", ATTCK: nil,

@@ -4,17 +4,17 @@
 identify · validate · scan tree · expressions · compatibility · manifests · copyright · obligations · NOTICES</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-ORecon-0a0a0a?style=flat-square&labelColor=b30000" alt="Category ORecon"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.21+"/>
-  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ORecon-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OLicense/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OLicense/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -65,6 +65,9 @@ no SaaS and no dependencies.
 - **Reports** — TXT / JSON / Markdown / CSV / SARIF, clipboard, history
 - **740 SPDX** license identifiers, category map and text fingerprints bundled
 - Interactive menu-driven TUI and a full non-interactive CLI
+- **HTML report** with `--save report.html`
+- **Pairs, not only groups** — GPL-2.0-only with GPL-3.0 or Apache-2.0 is refused with the reason
+- **Expressions are parsed** — `MIT OR` is no valid expression any more
 
 ---
 
@@ -79,7 +82,7 @@ no SaaS and no dependencies.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OLicense` from the
-[v1.0 release](https://github.com/owlsecx/OLicense/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OLicense/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OLicense
@@ -108,6 +111,8 @@ OLicense --scan ./src --json              # machine-readable report
 OLicense --scan ./src --notices NOTICES   # write a third-party NOTICES file
 OLicense --compat Apache-2.0 GPL-2.0-only # inbound vs outbound compatibility
 OLicense --matrix | --list GPL | --version
+
+OLicense --scan . --project GPL-3.0-only --save licenses.html
 ```
 
 `--help` lists every option.
@@ -145,6 +150,8 @@ spdx_data.go
 spdx_expressions.go
 ui_core.go
 ui_primitives.go
+gnu.go, pairs.go, grammar.go   GNU titles, pairs of licenses, expressions
+html.go, htmlreport.go         HTML report
 ```
 
 ---

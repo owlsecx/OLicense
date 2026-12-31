@@ -806,6 +806,7 @@ var fingerprints = []fingerprint{
 	{"EPL-2.0", []string{"eclipse public license", "version 2.0"}},
 	{"BSL-1.0", []string{"boost software license"}},
 	{"Artistic-2.0", []string{"the artistic license 2.0"}},
+	{"Artistic-1.0-cl8", []string{"the \"artistic license\"", "semblance of artistic control", "aggregation of this package with a commercial distribution"}},
 	{"WTFPL", []string{"do what the fuck you want to public license"}},
 	{"CDDL-1.0", []string{"common development and distribution license"}},
 	{"EUPL-1.2", []string{"european union public licence", "eupl"}},
